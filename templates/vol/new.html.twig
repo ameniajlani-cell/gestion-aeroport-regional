@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Planifier un vol{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-3">Planifier un vol</h1>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    {{ include('vol/_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

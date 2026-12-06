@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Compagnies aériennes{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Compagnies aériennes</h1>
+        <a href="{{ path('app_compagnie_new') }}" class="btn btn-primary">Ajouter une compagnie</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nom</th>
+                        <th>Code IATA</th>
+                        <th>Pays</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for compagnie in compagnies %}
+                    <tr>
+                        <td>{{ compagnie.nom }}</td>
+                        <td><span class="badge text-bg-secondary">{{ compagnie.codeIata }}</span></td>
+                        <td>{{ compagnie.pays }}</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_compagnie_show', {id: compagnie.id}) }}">Consulter</a>
+                            <a class="btn btn-sm btn-outline-primary" href="{{ path('app_compagnie_edit', {id: compagnie.id}) }}">Modifier</a>
+                            {{ include('compagnie/_delete_form.html.twig') }}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center text-body-secondary py-4">Aucune compagnie enregistrée.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,6 @@
+{{ form_start(form) }}
+    {# form_widget affiche aussi le sous-formulaire "Passeport" (relation 1-1) #}
+    {{ form_widget(form) }}
+    <button type="submit" class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
+    <a href="{{ path('app_passager_index') }}" class="btn btn-outline-secondary">Annuler</a>
+{{ form_end(form) }}

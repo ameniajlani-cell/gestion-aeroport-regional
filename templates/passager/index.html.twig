@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Passagers{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Passagers</h1>
+        <a href="{{ path('app_passager_new') }}" class="btn btn-primary">Ajouter un passager</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Passager</th>
+                        <th>Email</th>
+                        <th>Téléphone</th>
+                        <th>N° de passeport</th>
+                        <th>Expire le</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for passager in passagers %}
+                    <tr>
+                        <td class="fw-semibold">{{ passager.prenom }} {{ passager.nom }}</td>
+                        <td>{{ passager.email }}</td>
+                        <td>{{ passager.telephone ?: '—' }}</td>
+                        <td><span class="badge text-bg-secondary">{{ passager.passeport.numero }}</span></td>
+                        <td>{{ passager.passeport.dateExpiration|date('d/m/Y') }}</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_passager_show', {id: passager.id}) }}">Consulter</a>
+                            <a class="btn btn-sm btn-outline-primary" href="{{ path('app_passager_edit', {id: passager.id}) }}">Modifier</a>
+                            {{ include('passager/_delete_form.html.twig') }}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-body-secondary py-4">Aucun passager enregistré.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

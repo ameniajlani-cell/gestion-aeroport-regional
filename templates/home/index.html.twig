@@ -1,0 +1,102 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-4">Tableau de bord</h1>
+
+    {# Compteurs #}
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-body-secondary small">Compagnies</div>
+                    <div class="display-6 fw-semibold">{{ nb_compagnies }}</div>
+                    <a href="{{ path('app_compagnie_index') }}" class="stretched-link small">Voir la liste</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-body-secondary small">Avions</div>
+                    <div class="display-6 fw-semibold">{{ nb_avions }}</div>
+                    <a href="{{ path('app_avion_index') }}" class="stretched-link small">dont {{ nb_avions_actifs }} actif{{ nb_avions_actifs > 1 ? 's' : '' }}</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-body-secondary small">Vols à venir</div>
+                    <div class="display-6 fw-semibold">{{ nb_vols_a_venir }}</div>
+                    <a href="{{ path('app_vol_index') }}" class="stretched-link small">Voir les vols</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-body-secondary small">Passagers</div>
+                    <div class="display-6 fw-semibold">{{ nb_passagers }}</div>
+                    <a href="{{ path('app_passager_index') }}" class="stretched-link small">Voir la liste</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Recherche rapide : envoie vers la liste des vols avec ?destination=...&date=... #}
+    <form method="get" action="{{ path('app_vol_index') }}" class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h2 class="h6 mb-3">Rechercher un vol</h2>
+            <div class="row g-2 align-items-end">
+                <div class="col-md-5">
+                    <label for="destination" class="form-label small mb-1">Destination</label>
+                    <input type="text" id="destination" name="destination" class="form-control" placeholder="Ex. Paris, Rome…">
+                </div>
+                <div class="col-md-4">
+                    <label for="date" class="form-label small mb-1">Date de départ</label>
+                    <input type="date" id="date" name="date" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100">Rechercher</button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    {# Prochains départs #}
+    <div class="card shadow-sm">
+        <div class="card-header bg-white fw-semibold">Prochains départs</div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Départ</th>
+                        <th>N° de vol</th>
+                        <th>Destination</th>
+                        <th>Compagnie</th>
+                        <th class="text-end"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for vol in prochains_vols %}
+                    <tr>
+                        <td>{{ vol.dateDepart|date('d/m/Y H:i') }}</td>
+                        <td class="fw-semibold">{{ vol.numeroVol }}</td>
+                        <td>{{ vol.destination }}</td>
+                        <td>{{ vol.compagnie.nom }}</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_vol_show', {id: vol.id}) }}">Consulter</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-body-secondary py-4">Aucun vol à venir.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

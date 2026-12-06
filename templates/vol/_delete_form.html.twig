@@ -1,0 +1,5 @@
+<form method="post" action="{{ path('app_vol_delete', {id: vol.id}) }}" class="d-inline"
+      onsubmit="return confirm('Supprimer ce vol ? Ses réservations seront aussi supprimées.');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ vol.id) }}">
+    <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+</form>

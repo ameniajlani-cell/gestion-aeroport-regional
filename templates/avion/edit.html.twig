@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ avion.immatriculation }}{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-3">Modifier l'avion</h1>
+
+    <div class="row">
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    {{ include('avion/_form.html.twig', {button_label: 'Enregistrer les modifications'}) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

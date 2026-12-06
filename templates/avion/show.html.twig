@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ avion.immatriculation }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">{{ avion.immatriculation }}
+            <span class="badge text-bg-{{ avion.statut.badge }} fs-6 align-middle">{{ avion.statut.label }}</span>
+        </h1>
+        <a href="{{ path('app_avion_index') }}" class="btn btn-outline-secondary">Retour à la flotte</a>
+    </div>
+
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Modèle</dt>
+                <dd class="col-sm-9">{{ avion.modele }}</dd>
+                <dt class="col-sm-3">Compagnie</dt>
+                <dd class="col-sm-9">
+                    <a href="{{ path('app_compagnie_show', {id: avion.compagnie.id}) }}">{{ avion.compagnie.nom }}</a>
+                </dd>
+                <dt class="col-sm-3">Capacité</dt>
+                <dd class="col-sm-9 mb-0">{{ avion.capacite }} sièges</dd>
+            </dl>
+        </div>
+    </div>
+
+    <a class="btn btn-primary btn-sm" href="{{ path('app_avion_edit', {id: avion.id}) }}">Modifier</a>
+    {{ include('avion/_delete_form.html.twig') }}
+{% endblock %}

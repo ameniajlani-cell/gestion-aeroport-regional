@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ passager.prenom }} {{ passager.nom }}{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">{{ passager.prenom }} {{ passager.nom }}</h1>
+        <a href="{{ path('app_passager_index') }}" class="btn btn-outline-secondary">Retour aux passagers</a>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white fw-semibold">Identité</div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Email</dt>
+                        <dd class="col-sm-8">{{ passager.email }}</dd>
+                        <dt class="col-sm-4">Téléphone</dt>
+                        <dd class="col-sm-8 mb-0">{{ passager.telephone ?: '—' }}</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white fw-semibold">Passeport</div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Numéro</dt>
+                        <dd class="col-sm-8">{{ passager.passeport.numero }}</dd>
+                        <dt class="col-sm-4">Pays d'émission</dt>
+                        <dd class="col-sm-8">{{ passager.passeport.paysEmission }}</dd>
+                        <dt class="col-sm-4">Expiration</dt>
+                        <dd class="col-sm-8 mb-0">{{ passager.passeport.dateExpiration|date('d/m/Y') }}</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a class="btn btn-primary btn-sm" href="{{ path('app_passager_edit', {id: passager.id}) }}">Modifier</a>
+    {{ include('passager/_delete_form.html.twig') }}
+{% endblock %}

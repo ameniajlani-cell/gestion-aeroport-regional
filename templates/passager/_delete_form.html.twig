@@ -1,0 +1,5 @@
+<form method="post" action="{{ path('app_passager_delete', {id: passager.id}) }}" class="d-inline"
+      onsubmit="return confirm('Supprimer ce passager et son passeport ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ passager.id) }}">
+    <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+</form>

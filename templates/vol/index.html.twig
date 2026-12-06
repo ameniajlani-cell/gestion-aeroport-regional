@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vols{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Vols</h1>
+        <a href="{{ path('app_vol_new') }}" class="btn btn-primary">Planifier un vol</a>
+    </div>
+
+    {# Recherche : formulaire GET classique, les valeurs restent dans l'URL (?destination=...&date=...) #}
+    <form method="get" action="{{ path('app_vol_index') }}" class="card shadow-sm mb-3">
+        <div class="card-body">
+            <div class="row g-2 align-items-end">
+                <div class="col-md-5">
+                    <label for="destination" class="form-label">Destination</label>
+                    <input type="text" id="destination" name="destination" class="form-control"
+                           value="{{ filtre_destination }}" placeholder="Ex. Paris, Rome…">
+                </div>
+                <div class="col-md-4">
+                    <label for="date" class="form-label">Date de départ</label>
+                    <input type="date" id="date" name="date" class="form-control" value="{{ filtre_date }}">
+                </div>
+                <div class="col-md-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-fill">Rechercher</button>
+                    {% if filtre_actif %}
+                        <a href="{{ path('app_vol_index') }}" class="btn btn-outline-secondary">Réinitialiser</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </form>
+
+    {% if filtre_actif %}
+        <p class="text-body-secondary">
+            {{ vols|length }} vol{{ vols|length > 1 ? 's' : '' }} trouvé{{ vols|length > 1 ? 's' : '' }}
+        </p>
+    {% endif %}
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>N° de vol</th>
+                        <th>Compagnie</th>
+                        <th>Avion</th>
+                        <th>Destination</th>
+                        <th>Départ</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for vol in vols %}
+                    <tr{% if vol.dateDepart < date() %} class="text-body-secondary"{% endif %}>
+                        <td class="fw-semibold">{{ vol.numeroVol }}</td>
+                        <td>{{ vol.compagnie.nom }}</td>
+                        <td>{{ vol.avion.immatriculation }}</td>
+                        <td>{{ vol.destination }}</td>
+                        <td>
+                            {{ vol.dateDepart|date('d/m/Y H:i') }}
+                            {% if vol.dateDepart < date() %}<span class="badge text-bg-secondary">Parti</span>{% endif %}
+                        </td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-secondary" href="{{ path('app_vol_show', {id: vol.id}) }}">Consulter</a>
+                            <a class="btn btn-sm btn-outline-primary" href="{{ path('app_vol_edit', {id: vol.id}) }}">Modifier</a>
+                            {{ include('vol/_delete_form.html.twig') }}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-body-secondary py-4">
+                            {% if filtre_actif %}
+                                Aucun vol ne correspond à votre recherche.
+                            {% else %}
+                                Aucun vol planifié.
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}
